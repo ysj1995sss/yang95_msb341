@@ -1,7 +1,9 @@
-import { Dices } from "lucide-react";
+import { Dices, Heart, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GameShell, Pills, panel } from "../../components/games/kit";
-import { primary } from "../../components/ui";
+import { useSetting } from "../../hooks";
+import { primary, quiet, secondary } from "../../components/ui";
+import { savedDates, toggleSavedDate } from "../../utils/savedDates";
 import { gameById } from "../../data/games";
 import { budgetLabels, budgets, dateIdeas, moodLabels, moods, type Budget, type DateIdea, type Mood } from "../../data/games/dates";
 import { createDeck } from "../../utils/games/deck";
@@ -19,6 +21,8 @@ export function DateNightRoulette() {
   const [spinning, setSpinning] = useState(false);
   const [flicker, setFlicker] = useState("");
   const timer = useRef<number | undefined>(undefined);
+  const saved = useSetting(savedDates);
+  const kept = !!idea && saved.includes(idea.text);
 
   const pool = useMemo(
     () => dateIdeas.filter((d) => (budget.length === 0 || budget.includes(d.budget)) && (mood.length === 0 || mood.includes(d.mood))),
@@ -65,9 +69,31 @@ export function DateNightRoulette() {
             <p className="text-lg text-muted">Press Spin to land on tonight's idea.</p>
           )}
         </div>
-        <button type="button" onClick={spin} disabled={!deck || spinning} className={`${primary} mt-5 w-full sm:w-auto`}>
-          <Dices aria-hidden className="size-5" /> {idea ? "Spin again" : "Spin"}
-        </button>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <button type="button" onClick={spin} disabled={!deck || spinning} className={`${primary} w-full sm:w-auto`}>
+            <Dices aria-hidden className="size-5" /> {idea ? "Spin again" : "Spin"}
+          </button>
+          {idea && !spinning && (
+            <button type="button" aria-pressed={kept} onClick={() => toggleSavedDate(idea.text)} className={`${secondary} w-full sm:w-auto`}>
+              <Heart aria-hidden className="size-5" fill={kept ? "currentColor" : "none"} /> {kept ? "Saved" : "Save this idea"}
+            </button>
+          )}
+        </div>
+        {saved.length > 0 && (
+          <section aria-labelledby="saved-dates" className="mt-8">
+            <h2 id="saved-dates" className="text-lg font-extrabold">Saved ideas ({saved.length})</h2>
+            <ul className="mt-2 space-y-2">
+              {saved.map((text) => (
+                <li key={text} className="flex items-start gap-2 rounded-2xl bg-page/60 py-1 pl-4 pr-1">
+                  <span className="flex-1 py-2.5 text-[15px]">{text}</span>
+                  <button type="button" onClick={() => toggleSavedDate(text)} aria-label={`Remove: ${text}`} className={`${quiet} size-11 shrink-0 px-0`}>
+                    <X aria-hidden className="size-5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </GameShell>
   );

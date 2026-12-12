@@ -2,6 +2,7 @@ import { ArrowRight, Shuffle } from "lucide-react";
 import { DailyQuestion } from "../components/DailyQuestion";
 import { ContinueCard } from "../components/ContinueCard";
 import { InstallButton } from "../components/InstallButton";
+import { InstalledWelcome } from "../components/InstalledWelcome";
 import { useInstallCardShown } from "../hooks";
 import { questions } from "../data/questions";
 import { href } from "../utils/router";
@@ -17,6 +18,7 @@ export function Home() {
   const installCard = useInstallCardShown();
   return (
     <>
+      <InstalledWelcome />
       <section className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute -left-24 top-0 size-72 rounded-full bg-plum-200/50 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -right-24 top-32 size-72 rounded-full bg-coral-200/50 blur-3xl" />

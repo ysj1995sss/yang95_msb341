@@ -27,9 +27,14 @@ describe("Games filter", () => {
     const party = { min: 3, max: 10, moods: [] };
     const solo = { min: 1, max: 6, moods: [] };
     expect(fitsPlayers(duo, "2")).toBe(true);
-    expect(fitsPlayers(duo, "3-5")).toBe(false);
+    expect(fitsPlayers(duo, "3")).toBe(false);
     expect(fitsPlayers(party, "2")).toBe(false);
-    expect(fitsPlayers(party, "6+")).toBe(true);
+    expect(fitsPlayers(party, "9")).toBe(true);
+    expect(fitsPlayers(party, "11")).toBe(false);
+    expect(fitsPlayers(solo, "6")).toBe(true);
+    expect(fitsPlayers(solo, "7")).toBe(false);
+    expect(fitsPlayers(duo, "0")).toBe(true);
+    expect(fitsPlayers(duo, "abc")).toBe(true);
     expect(fitsPlayers(solo, "1")).toBe(true);
     expect(fitsPlayers(duo, "1")).toBe(false);
     expect(fitsPlayers(duo, "any")).toBe(true);
@@ -45,7 +50,7 @@ describe("Games filter", () => {
   });
 
   it("has at least one game for every choice on its own", () => {
-    for (const players of ["1", "2", "3-5", "6+"] as const) {
+    for (const players of ["1", "2", "4", "6", "9", "10"] as const) {
       expect(games.some((g) => fitsFilter(g, { players, mood: "any" })), players).toBe(true);
     }
     for (const mood of Object.keys(moodLabels) as (keyof typeof moodLabels)[]) {
@@ -56,8 +61,10 @@ describe("Games filter", () => {
   it("remembers the filter for the visit and ignores anything it doesn't know", () => {
     const store = memory();
     expect(loadGameFilter(store)).toEqual(NO_FILTER);
-    saveGameFilter({ players: "2", mood: "date" }, store);
-    expect(loadGameFilter(store)).toEqual({ players: "2", mood: "date" });
+    saveGameFilter({ players: "9", mood: "date" }, store);
+    expect(loadGameFilter(store)).toEqual({ players: "9", mood: "date" });
+    store.setItem("closer.gamesFilter", JSON.stringify({ players: "3-5", mood: "silly" }));
+    expect(loadGameFilter(store)).toEqual({ players: "any", mood: "silly" });
     store.setItem("closer.gamesFilter", JSON.stringify({ players: "99", mood: "spooky" }));
     expect(loadGameFilter(store)).toEqual(NO_FILTER);
     expect(loadGameFilter(null)).toEqual(NO_FILTER);

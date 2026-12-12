@@ -3,8 +3,8 @@ import { useEffect, useId, useState } from "react";
 import { HubGrid, type HubEntry } from "../components/HubCard";
 import { gameGroups, games, moodLabels, type GameMood } from "../data/games";
 import {
-  fitsFilter, isFiltered, loadGameFilter, NO_FILTER, playerChoices, saveGameFilter,
-  type Filterable, type GameFilter, type MoodChoice, type PlayerChoice,
+  fitsFilter, isFiltered, loadGameFilter, MAX_PLAYERS, NO_FILTER, playerCount, saveGameFilter,
+  type Filterable, type GameFilter, type MoodChoice,
 } from "../utils/gameFilter";
 import { href } from "../utils/router";
 import { sessionStore } from "../utils/visit";
@@ -50,6 +50,8 @@ const moodChoices: { id: MoodChoice; label: string }[] = [
 const chip = (on: boolean) =>
   `inline-flex min-h-11 cursor-pointer items-center rounded-full border-2 px-4 text-[15px] font-bold transition has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-plum-500 ${
     on ? "border-plum-600 bg-plum-600 text-white" : "border-plum-100 bg-surface text-plum-800 hover:border-plum-300"}`;
+
+const chipSmall = "inline-flex size-12 cursor-pointer items-center justify-center rounded-full border-2 text-[15px] font-bold transition";
 
 /** One row of single-choice chips. */
 function ChipRow<T extends string>({ legend, choices, value, onChange }: {
@@ -102,14 +104,25 @@ export function Games() {
           <SlidersHorizontal aria-hidden className="size-5 text-plum-600 dark:text-onplum-soft" /> Find a game
         </h2>
         <div className="mt-3 space-y-4">
-          <ChipRow<PlayerChoice> legend="How many of you?" choices={playerChoices} value={filter.players}
-            onChange={(players) => setFilter((f) => ({ ...f, players }))} />
+          <div>
+            <label htmlFor="games-players" className="text-sm font-bold text-muted">How many of you?</label>
+            <div className="mt-2 flex items-center gap-2">
+              <input id="games-players" type="number" inputMode="numeric" min={1} max={MAX_PLAYERS} placeholder="Any" autoComplete="off"
+                value={playerCount(filter.players) ?? ""}
+                onChange={(e) => setFilter((f) => ({ ...f, players: e.target.value.slice(0, 2) || "any" }))}
+                className="min-h-12 w-28 rounded-2xl border-2 border-plum-100 bg-surface px-4 text-[16px] font-bold text-plum-800 placeholder:font-semibold placeholder:text-muted focus-visible:border-plum-400" />
+              {[2, 4, 6, 8].map((n) => (
+                <button key={n} type="button" aria-label={`${n} players`} onClick={() => setFilter((f) => ({ ...f, players: String(n) }))}
+                  className={`${chipSmall} ${playerCount(filter.players) === n ? "border-plum-600 bg-plum-600 text-white" : "border-plum-100 bg-surface text-plum-800 hover:border-plum-300"}`}>{n}</button>
+              ))}
+            </div>
+          </div>
           <ChipRow<MoodChoice> legend="In the mood for" choices={moodChoices} value={filter.mood}
             onChange={(mood) => setFilter((f) => ({ ...f, mood }))} />
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p role="status" className="text-[15px] font-semibold text-muted">
-            {filtered ? `${count} of ${total} games fit` : `All ${total} games`}
+            {filtered ? `${count} of ${total} games fit${playerCount(filter.players) ? ` ${playerCount(filter.players)} players` : ""}` : `All ${total} games`}
           </p>
           {filtered && (
             <button type="button" onClick={() => setFilter(NO_FILTER)}

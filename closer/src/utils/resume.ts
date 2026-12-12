@@ -36,6 +36,8 @@ export function loadLastPlayed(store: KeyValueStore | null = browserStore()): st
 
 export function saveLastPlayed(key: string, store: KeyValueStore | null = browserStore()): void {
   write(LAST, key, store);
+  // Remembered for good, unlike the round itself: it decides where the install card may appear.
+  write("closer.playedOnce", true, store);
 }
 
 /** Forgets every saved round and the "last played" pointer, so the next round of each set is a fresh shuffle.

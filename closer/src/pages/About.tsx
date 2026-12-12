@@ -1,13 +1,14 @@
 import { ArrowRight, HardDrive, Info, Keyboard, PlayCircle, Smartphone } from "lucide-react";
 import { HowItWorks } from "../components/HowItWorks";
 import { InstallButton } from "../components/InstallButton";
+import { InstallSteps } from "../components/InstallSteps";
 import { primary, secondary } from "../components/ui";
 import { href } from "../utils/router";
 import { replayTour } from "../utils/tour";
 
 const installSteps = [
-  { device: "iPhone or iPad (Safari)", how: "Tap the Share button, then Add to Home Screen." },
-  { device: "Android (Chrome)", how: "Open the menu, then tap Install app or Add to Home screen." },
+  { device: "iPhone or iPad (Safari)", how: "Tap Share (inside the ••• menu on newer iPhones), then Add to Home Screen. Favorites don't carry over on their own: use the transfer code in Library." },
+  { device: "Android (Chrome)", how: "Tap ⋮, then Install app or Add to Home screen. Samsung Internet: ☰, Add page to, Home screen." },
   { device: "Computer (Chrome or Edge)", how: "Click the install icon at the right of the address bar." },
 ];
 
@@ -70,6 +71,7 @@ export function About() {
           working without a connection once it has loaded.
         </p>
         <div className="mt-5"><InstallButton className={primary} /></div>
+        <div className="max-w-xl sm:hidden"><InstallSteps /></div>
         <ul className="mt-6 grid gap-4 sm:grid-cols-3">
           {installSteps.map((step) => (
             <li key={step.device} className="rounded-3xl bg-surface/80 p-6 shadow-sm ring-1 ring-plum-100">

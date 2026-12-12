@@ -9,11 +9,15 @@ export const createInstallCardDismissed = (store: KeyValueStore | null = browser
   createSetting<boolean>("closer.installCard.dismissed", false, isBoolean, store);
 export const installCardDismissed = createInstallCardDismissed();
 
-/** The "Install Closer" card appears once someone has started a round (they know what they'd be
- *  installing), on a browser that can install, until they close it or install. */
-export function shouldOfferInstallCard(input: { mode: InstallMode; started: boolean; dismissed: boolean }): boolean {
-  if (!input.started || input.dismissed) return false;
-  return input.mode === "prompt" || input.mode === "ios" || input.mode === "android";
+/** The "Install Closer" card is on a phone's Home from the first visit, and on the other main pages once
+ *  someone has played (they know what they'd be installing), until they close it or install. */
+export const createPlayedOnce = (store: KeyValueStore | null = browserStore()): Setting<boolean> =>
+  createSetting<boolean>("closer.playedOnce", false, isBoolean, store);
+export const playedOnce = createPlayedOnce();
+
+export function shouldOfferInstallCard(input: { mode: InstallMode; started: boolean; dismissed: boolean; onHome?: boolean }): boolean {
+  if (input.dismissed || !(input.started || input.onHome)) return false;
+  return input.mode === "prompt" || input.mode === "ios" || input.mode === "android" || input.mode === "in-app";
 }
 
 /** The pages the card may sit on: the main pages (the ones with the tab bar), except About, which

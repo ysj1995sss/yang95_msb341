@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { levelsFor } from "../data/depth";
 import { sourceLabel } from "../data/lookup";
 import { QUIZ_LENGTH } from "../data/playSets";
+import { audienceSetting } from "../data/audience";
 import { useCountdown, useSetting, useShortcuts, useSwipe } from "../hooks";
 import type { Category, Question } from "../types";
 import { href } from "../utils/router";
@@ -42,6 +43,12 @@ export interface SessionViewProps {
   timer?: boolean;
 }
 
+/** Teams and families start on Fun & Light, so the first question is easy to answer in front of others;
+ *  anyone can open up the depth from the selector. Everyone else starts on the mix. */
+export function gentleStart(audience: string, pool: { depth: number }[], quiz: boolean): Level {
+  return !quiz && (audience === "team" || audience === "family") && pool.some((q) => q.depth === 1) ? 1 : "mix";
+}
+
 const kbd = "rounded-md border border-plum-200 bg-surface px-1.5 py-0.5 text-xs font-bold text-plum-800";
 
 /** One play-through of a set of questions: shuffled once, no repeats, depth switchable any time. */
@@ -51,9 +58,10 @@ export function SessionView({ category, heading, description, pool, limit: limit
   const scope = category?.id ?? "mixed";
   const byId = useMemo(() => new Map(pool.map((q) => [q.id, q])), [pool]);
 
+  const audience = useSetting(audienceSetting);
   const [state, setState] = useState<SessionState>(() => {
     const saved = persistKey ? restoreSession(loadSession(persistKey), scope, pool, limit) : null;
-    if (!saved) return startSession(scope, pool, { limit });
+    if (!saved) return startSession(scope, pool, { limit, level: gentleStart(audience, pool, quiz) });
     // Reloaded on a question that was already answered: move on rather than ask it twice.
     return saved.currentId && saved.outcomes[saved.currentId] ? advance(saved, pool) : saved;
   });

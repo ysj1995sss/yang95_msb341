@@ -2,7 +2,7 @@ import { Download, Smartphone, X } from "lucide-react";
 import { useId, useState } from "react";
 import { useInstall, useInstallCardShown } from "../hooks";
 import { installCardDismissed } from "../utils/installCard";
-import { InstallHint } from "./InstallButton";
+import { InstallSteps } from "./InstallSteps";
 import { primary } from "./ui";
 
 /** "Install Closer", once, on phones: it appears after someone has started a round, on any top-level
@@ -27,7 +27,7 @@ export function InstallCard() {
           </span>
           <div>
             <h2 className="font-extrabold leading-snug">Install Closer</h2>
-            <p className="mt-0.5 text-sm text-muted">Open it from your home screen like any app. It works without a connection.</p>
+            <p className="mt-0.5 text-sm text-muted">{mode === "in-app" ? "Add it to your home screen from a real browser. It takes three taps." : "Open it from your home screen like any app. It works without a connection."}</p>
           </div>
         </div>
         <div className="mt-3">
@@ -40,7 +40,7 @@ export function InstallCard() {
               <button type="button" aria-expanded={open} aria-controls={hintId} onClick={() => setOpen((o) => !o)} className={primary}>
                 Show me how
               </button>
-              {open && <InstallHint id={hintId} mode={mode} />}
+              {open && <InstallSteps id={hintId} />}
             </>
           )}
         </div>

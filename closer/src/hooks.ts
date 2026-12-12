@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { customQuestions, type CustomQuestion } from "./utils/custom";
 import { currentInstallMode, promptInstall, subscribeInstall, type InstallMode } from "./utils/install";
-import { installCardDismissed, shouldOfferInstallCard } from "./utils/installCard";
+import { installCardDismissed, playedOnce, shouldOfferInstallCard } from "./utils/installCard";
+import { useRoute } from "./utils/router";
 import { loadLastPlayed } from "./utils/resume";
 import type { Setting } from "./utils/settings";
 import { shortcutFor, swipeOf, type Shortcut } from "./utils/gestures";
@@ -34,7 +35,9 @@ export function useInstall(): { mode: InstallMode; install: () => Promise<"accep
 export function useInstallCardShown(): boolean {
   const { mode } = useInstall();
   const dismissed = useSetting(installCardDismissed);
-  return shouldOfferInstallCard({ mode, started: loadLastPlayed() !== null, dismissed });
+  const played = useSetting(playedOnce);
+  const onHome = useRoute().page === "home";
+  return shouldOfferInstallCard({ mode, started: played || loadLastPlayed() !== null, dismissed, onHome });
 }
 
 const systemDarkQuery = () => (typeof window === "undefined" ? null : window.matchMedia?.("(prefers-color-scheme: dark)") ?? null);
