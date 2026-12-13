@@ -7,3 +7,9 @@
 **Done looks like:** All 4 testers install it and send me feedback. I fix what they struggle with, and they retry.
 
 **Predicted difficulty:** 2
+
+**Actual difficulty:** 2
+
+**Why it differed:** It did not differ from my prediction, because all I needed to do was get user feedback.
+
+**Retro:** I hit the goal, and it was really good.
