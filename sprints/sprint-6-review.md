@@ -38,9 +38,11 @@ Feedback did arrive: testers asked for more trivia and debate content, and five 
 
 The install improvements were built from simulated testers (Claude acting as four users), and went live on Dec 11. The sessions show no real tester using them since.
 
+Added after this report was written: the builder reports that four testers installed Closer on their phones and sent feedback. That was not in the sessions reviewed.
+
 ## Retro
 
-**1. Did you hit the goal?** Yes, I hit the goal.
+**1. Did you hit the goal?** Yes, I hit the goal. Four testers installed it on their phones and sent feedback.
 
 **2. About how many hours did you work on this sprint?** I believe over 15 hours.
 
