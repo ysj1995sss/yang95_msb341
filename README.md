@@ -21,8 +21,8 @@ mismatch between this file and your work is not.
 
 ## Where the work lives
 
-- **Current product (Sprints 3 to 5): Closer**, a question and party-game app for couples, friends, families and teams. Code is in [`closer/`](closer/) (React, installable on a phone's home screen, works offline).
-- **Closer live:** https://yang95-msb341-nt7s.vercel.app/ (Vercel; redeploys from `main`). Sprint 5 work: phone app pass (tab bar, install card, update notice), 16 new games with a Games filter, and changes from four testers' feedback.
+- **Current product (Sprints 3 to 6): Closer**, a question and party-game app for couples, friends, families and teams. Code is in [`closer/`](closer/) (React, installable on a phone's home screen, works offline).
+- **Closer live:** https://yang95-msb341-nt7s.vercel.app/ (Vercel; redeploys from `main`). Sprint 5 work: phone app pass (tab bar, install card, update notice), 16 new games with a Games filter, and changes from four testers' feedback. Sprint 6 work: trivia (1,014 questions) and Would You Rather and debate prompts (1,101) with setup screens, easier phone install with a transfer code for favorites, daily streaks, and changes from peers' feedback.
 - **Repos:** [ysj1995sss/yang95_msb341](https://github.com/ysj1995sss/yang95_msb341) (this repo, public, shared with sdmurff). All the work is here; there is no second repo.
 - **Earlier product (Sprints 1 and 2): Job Copilot**, live at https://yang95msb341-epxbfpbdegytjwcajjthay.streamlit.app/ (Streamlit Community Cloud; single-user demo mode, so please don't share the link as a product).
 - **Docs:** none outside this repo. Plans, reviews and results are in `sprints/`, specs in `specs/` and `closer/docs/`, and decisions in `decisions/`.

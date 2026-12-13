@@ -40,8 +40,12 @@ The install improvements were built from simulated testers (Claude acting as fou
 
 ## Retro
 
-**Actual difficulty:** 2
+**1. Did you hit the goal?** Yes, I hit the goal.
 
-**Why it differed:** It did not differ from my prediction, because all I needed to do was get user feedback.
+**2. About how many hours did you work on this sprint?** I believe over 15 hours.
 
-**Retro:** I hit the goal, and it was really good.
+**3. If the plan changed, why?** The plan changed because I feel my current product and plan are a better fit for my company and schedule, and I feel I can use it every day, compared with the previous plan and product.
+
+**4. Actual difficulty, and why it differed:** 2. It did not differ from my prediction, because all I needed to do was get user feedback.
+
+**5. What will you change next sprint?** I will probably get more user tests, and have people run it with me for a few rounds.
