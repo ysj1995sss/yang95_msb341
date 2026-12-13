@@ -46,7 +46,7 @@ Added after this report was written: the builder reports that four testers insta
 
 **2. About how many hours did you work on this sprint?** I believe over 15 hours.
 
-**3. If the plan changed, why?** The plan changed because I feel my current product and plan are a better fit for my company and schedule, and I feel I can use it every day, compared with the previous plan and product.
+**3. If the plan changed, why?** The plan changed because I feel my current product and plan are a better fit for me and my schedule, and I feel I can use it every day, compared with the previous plan and product.
 
 **4. Actual difficulty, and why it differed:** 2. It did not differ from my prediction, because all I needed to do was get user feedback.
 
